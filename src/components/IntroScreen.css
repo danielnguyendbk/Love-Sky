@@ -1,0 +1,331 @@
+.intro-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+/* 🎈 Bóng bay */
+.balloon {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  opacity: 0.9;
+  animation: floatUp 10s ease-in-out infinite;
+  z-index: 5;
+}
+
+.b1 {
+  left: 10%;
+  animation-delay: 0s;
+  animation-duration: 10s;
+}
+
+.b2 {
+  right: 15%;
+  animation-delay: 0s;
+  animation-duration: 12s;
+}
+
+
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(120px) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-300px) scale(1);
+  }
+  100% {
+    transform: translateY(-700px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+
+/* 🎆 Pháo hoa */
+.firework {
+  position: absolute;
+  width: 180px;
+  opacity: 0.9;
+  animation: sparkle 2.8s ease-in-out infinite;
+  z-index: 9;
+}
+
+/* ⚡ Cặp pháo hoa 1 - đối xứng */
+.f1 {
+  top: 15%;
+  left: 20%;
+  animation-delay: 0.3s;
+}
+
+.f2 {
+  top: 15%;
+  right: 20%;
+  animation-delay: 0.3s;
+  transform: scaleX(-1); /* lật ngang để đối xứng */
+}
+
+/* ⚡ Cặp pháo hoa 2 - đối xứng */
+.f3 {
+  bottom: 28%;
+  left: 23%;
+  animation-delay: 1.2s;
+}
+
+.f4 {
+  bottom: 28%;
+  right: 23%;
+  animation-delay: 1.2s;
+  transform: scaleX(-1);
+}
+
+/* 💥 Hiệu ứng nổ sáng + đổi màu */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8) rotate(0deg);
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  25% {
+    opacity: 0.8;
+    transform: scale(1) rotate(10deg);
+    filter: hue-rotate(60deg) brightness(1.2);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4) rotate(20deg);
+    filter: hue-rotate(120deg) brightness(1.4);
+  }
+  75% {
+    opacity: 0.9;
+    transform: scale(1.1) rotate(15deg);
+    filter: hue-rotate(240deg) brightness(1.1);
+  }
+}
+
+
+
+/* ✈️ Máy bay - base */
+.plane {
+  position: absolute;
+  width: 100px;
+  opacity: 0.95;
+  z-index: 20;
+  will-change: top, left, transform;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+/* Plane 1 - quỹ đạo A (bắt đầu hướng sang trái) */
+.plane1 {
+  animation: flight1 16s ease-in-out infinite;
+}
+
+/* Plane 2 - quỹ đạo B (bắt đầu hướng sang trái) */
+.plane2 {
+  animation: flight2 18s ease-in-out infinite;
+}
+
+/* Quỹ đạo máy bay 1
+   Ghi chú: scaleX(1) = giữ nguyên (hướng gốc: trái),
+            scaleX(-1) = lật (hướng sang phải) khi cần quay đầu. */
+@keyframes flight1 {
+  0% {
+    top: 60%; left: 110%;
+    transform: rotate(-10deg) scaleX(1); /* vào từ phải, hướng sang trái */
+  }
+  20% {
+    top: 40%; left: 70%;
+    transform: rotate(4deg) scaleX(1);
+  }
+  40% {
+    top: 18%; left: 35%;
+    transform: rotate(8deg) scaleX(1);
+  }
+  55% {
+    top: 35%; left: 10%;
+    transform: rotate(0deg) scaleX(1);
+  }
+  60% {
+    top: 45%; left: -10%;
+    transform: rotate(0deg) scaleX(-1); /* đã qua trái màn hình -> lật để quay phải */
+  }
+  75% {
+    top: 70%; left: 15%;
+    transform: rotate(-12deg) scaleX(-1);
+  }
+  90% {
+    top: 50%; left: 60%;
+    transform: rotate(-6deg) scaleX(-1);
+  }
+  100% {
+    top: 60%; left: 110%;
+    transform: rotate(-10deg) scaleX(1); /* về trạng thái ban đầu (hướng trái) */
+  }
+}
+
+/* Quỹ đạo máy bay 2 (không đụng nhau, dài hơn, lệch pha)
+   Cũng bắt đầu hướng trái, lật khi cần quay chiều. */
+@keyframes flight2 {
+  0% {
+    top: 30%; left: 120%;
+    transform: rotate(-5deg) scaleX(1); /* bắt đầu từ phải, hướng trái */
+  }
+  15% {
+    top: 20%; left: 85%;
+    transform: rotate(10deg) scaleX(1);
+  }
+  35% {
+    top: 40%; left: 55%;
+    transform: rotate(6deg) scaleX(1);
+  }
+  50% {
+    top: 75%; left: 25%;
+    transform: rotate(-6deg) scaleX(1);
+  }
+  62% {
+    top: 65%; left: -15%;
+    transform: rotate(0deg) scaleX(-1); /* qua trái -> lật để quay phải */
+  }
+  78% {
+    top: 25%; left: 10%;
+    transform: rotate(-10deg) scaleX(-1);
+  }
+  92% {
+    top: 10%; left: 55%;
+    transform: rotate(-4deg) scaleX(-1);
+  }
+  100% {
+    top: 30%; left: 120%;
+    transform: rotate(-5deg) scaleX(1); /* về trạng thái ban đầu */
+  }
+}
+
+/* Tinh chỉnh khi cần: giảm/ tăng thời gian animation để thay tốc độ */
+
+
+
+
+/* 💗 Nút trái tim */
+.love-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  width: 120px;
+  height: 120px;
+  background-color: #ff4d6d;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 100, 150, 0.7);
+  animation: heartbeat 1.3s infinite;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  overflow: visible;
+}
+
+/* Hai nửa tròn phía trên trái tim */
+.love-button::before,
+.love-button::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-color: #ff4d6d;
+  border-radius: 50%;
+}
+
+/* Trái */
+.love-button::before {
+  top: -60px;
+  left: 0px; /* ✅ dịch nhẹ sang phải (từ -60px -> -50px) */
+}
+
+/* Phải */
+.love-button::after {
+  top: 0px;
+  left: 60px;
+}
+
+
+/* Text bên trong */
+.love-button span {
+  transform: rotate(45deg) translateY(-10px); /* Dịch chữ lên 5px */
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+
+/* Hiệu ứng đập tim */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1.15);
+  }
+}
+
+
+/* 💬 Text nằm giữa trái tim */
+.love-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 10px #ffe6f0, 0 0 20px #ff99cc;
+  animation: glowText 1.5s ease-in-out infinite;
+  z-index: 20;
+  pointer-events: none;
+}
+
+
+
+/* 🎵 Nút nhạc */
+.music-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 182, 193, 0.8);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+}
+
+.music-button:hover {
+  background: rgba(255, 105, 180, 0.9);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}

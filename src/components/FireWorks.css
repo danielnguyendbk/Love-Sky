@@ -1,0 +1,16 @@
+.fw {
+  position: absolute;
+  width: 200px;
+  opacity: 0;
+  animation: explode 3s ease-in-out infinite;
+}
+
+.fw1 { top: 10%; left: 15%; animation-delay: 1s; }
+.fw2 { top: 30%; right: 20%; animation-delay: 2s; }
+.fw3 { bottom: 10%; left: 40%; animation-delay: 3s; }
+
+@keyframes explode {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
